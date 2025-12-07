@@ -1,0 +1,164 @@
+\section{Implementation}
+
+\subsection{Code Structure}
+
+The Prime Number Finder is implemented as a single Python module with the following components:
+
+\begin{itemize}
+    \item \textbf{Main function:} Handles command-line argument parsing and orchestrates the program flow.
+    \item \textbf{Sieve function:} Implements the Sieve of Eratosthenes algorithm.
+    \item \textbf{Helper functions:} Provide additional functionality such as primality testing.
+\end{itemize}
+
+\subsection{Key Functions}
+
+\subsubsection{sieve\_of\_eratosthenes(limit)}
+
+This is the core function that implements the Sieve of Eratosthenes algorithm.
+
+\textbf{Parameters:}
+\begin{itemize}
+    \item \texttt{limit} (int): The upper bound for finding primes (inclusive).
+\end{itemize}
+
+\textbf{Returns:}
+\begin{itemize}
+    \item \texttt{list}: A list of all prime numbers up to and including the limit.
+\end{itemize}
+
+\textbf{Algorithm:}
+\begin{lstlisting}
+def sieve_of_eratosthenes(limit):
+    if limit < 2:
+        return []
+
+    # Create boolean array and initialize all as true
+    prime = [True] * (limit + 1)
+    prime[0] = prime[1] = False
+
+    p = 2
+    while p * p <= limit:
+        if prime[p]:
+            # Mark all multiples of p
+            for i in range(p * p, limit + 1, p):
+                prime[i] = False
+        p += 1
+
+    # Collect all prime numbers
+    return [num for num in range(limit + 1) if prime[num]]
+\end{lstlisting}
+
+\subsubsection{is\_prime(n)}
+
+A helper function that checks if a single number is prime using trial division.
+
+\textbf{Parameters:}
+\begin{itemize}
+    \item \texttt{n} (int): The number to check for primality.
+\end{itemize}
+
+\textbf{Returns:}
+\begin{itemize}
+    \item \texttt{bool}: \texttt{True} if n is prime, \texttt{False} otherwise.
+\end{itemize}
+
+\textbf{Algorithm:}
+\begin{lstlisting}
+def is_prime(n):
+    if n < 2:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+
+    # Check odd divisors up to sqrt(n)
+    i = 3
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 2
+    return True
+\end{lstlisting}
+
+\subsubsection{main()}
+
+The main entry point that handles CLI interaction.
+
+\textbf{Responsibilities:}
+\begin{itemize}
+    \item Parse command-line arguments using \texttt{argparse}.
+    \item Validate user input.
+    \item Call the prime-finding function.
+    \item Format and display results.
+\end{itemize}
+
+\subsection{Design Decisions}
+
+\subsubsection{Algorithm Choice}
+
+The Sieve of Eratosthenes was chosen over other primality testing methods for the following reasons:
+
+\begin{itemize}
+    \item \textbf{Efficiency:} For finding all primes up to $n$, the sieve has time complexity $O(n \log \log n)$, which is optimal for this use case.
+    \item \textbf{Simplicity:} The algorithm is conceptually simple and easy to implement correctly.
+    \item \textbf{Deterministic:} Unlike probabilistic primality tests, the sieve guarantees correct results.
+\end{itemize}
+
+\subsubsection{Data Structures}
+
+A boolean array is used to track prime/composite status:
+
+\begin{itemize}
+    \item \textbf{Memory efficiency:} Boolean values are memory-efficient.
+    \item \textbf{Fast access:} Array indexing provides $O(1)$ lookup time.
+    \item \textbf{Cache-friendly:} Sequential memory access patterns optimize CPU cache usage.
+\end{itemize}
+
+\subsubsection{Argument Parsing}
+
+The \texttt{argparse} module from Python's standard library provides:
+
+\begin{itemize}
+    \item Automatic help message generation.
+    \item Type checking and validation.
+    \item Support for optional and positional arguments.
+    \item Clear error messages for invalid input.
+\end{itemize}
+
+\subsection{Code Quality}
+
+The implementation follows Python best practices:
+
+\begin{itemize}
+    \item \textbf{PEP 8:} Adherence to Python's style guide for code formatting.
+    \item \textbf{Docstrings:} Comprehensive documentation for all functions.
+    \item \textbf{Type hints:} Clear indication of expected parameter and return types in docstrings.
+    \item \textbf{Error handling:} Robust validation of user input with informative error messages.
+    \item \textbf{Modularity:} Separation of concerns with distinct functions for different tasks.
+\end{itemize}
+
+\subsection{Testing Considerations}
+
+While this implementation does not include automated tests, the following test cases would be valuable:
+
+\begin{itemize}
+    \item \textbf{Edge cases:} Testing with $n = 0, 1, 2$ to verify correct handling.
+    \item \textbf{Small values:} Verifying correctness for $n \leq 100$.
+    \item \textbf{Known primes:} Checking that known prime numbers (e.g., Mersenne primes) are correctly identified.
+    \item \textbf{Performance:} Benchmarking with large values to ensure acceptable performance.
+    \item \textbf{Input validation:} Testing error handling for invalid inputs (negative numbers, non-integers).
+\end{itemize}
+
+\subsection{Future Enhancements}
+
+Potential improvements to the implementation could include:
+
+\begin{itemize}
+    \item \textbf{Output formats:} Support for JSON, CSV, or other structured output formats.
+    \item \textbf{Segmented sieve:} For very large values, implement a segmented sieve to reduce memory usage.
+    \item \textbf{Parallel processing:} Utilize multiple CPU cores for improved performance on large inputs.
+    \item \textbf{Progress indication:} Display progress bar for long-running computations.
+    \item \textbf{Range support:} Allow finding primes within a specific range $(a, b)$ rather than just $(1, n)$.
+    \item \textbf{Statistics:} Provide additional statistics such as prime gaps, twin primes, etc.
+\end{itemize}

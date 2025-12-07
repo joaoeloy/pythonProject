@@ -1,0 +1,164 @@
+\section{Usage}
+
+\subsection{Prerequisites}
+
+The Prime Number Finder requires:
+
+\begin{itemize}
+    \item Python 3.6 or higher
+    \item No external dependencies (uses only Python standard library)
+\end{itemize}
+
+\subsection{Installation}
+
+\begin{enumerate}
+    \item Clone or download the repository
+    \item Navigate to the project directory
+    \item Make the script executable (Unix/Linux/macOS):
+    \begin{lstlisting}[language=bash]
+chmod +x prime_finder.py
+    \end{lstlisting}
+\end{enumerate}
+
+\subsection{Basic Usage}
+
+The basic syntax for running the Prime Number Finder is:
+
+\begin{lstlisting}[language=bash]
+python prime_finder.py <limit>
+\end{lstlisting}
+
+where \texttt{<limit>} is a positive integer.
+
+\subsection{Command-Line Arguments}
+
+\subsubsection{Positional Arguments}
+
+\begin{itemize}
+    \item \texttt{limit} (required): A positive integer specifying the upper bound for prime number search (inclusive).
+\end{itemize}
+
+\subsubsection{Optional Arguments}
+
+\begin{itemize}
+    \item \texttt{-h, --help}: Display help message and exit.
+    \item \texttt{-v, --verbose}: Enable verbose mode to display additional information including total prime count.
+\end{itemize}
+
+\subsection{Examples}
+
+\subsubsection{Example 1: Find primes up to 10}
+
+\begin{lstlisting}[language=bash]
+$ python prime_finder.py 10
+2
+3
+5
+7
+\end{lstlisting}
+
+\subsubsection{Example 2: Find primes up to 50 with verbose output}
+
+\begin{lstlisting}[language=bash]
+$ python prime_finder.py 50 --verbose
+Prime numbers up to 50:
+----------------------------------------
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+31
+37
+41
+43
+47
+----------------------------------------
+Total count: 15
+\end{lstlisting}
+
+\subsubsection{Example 3: Find primes up to 100}
+
+\begin{lstlisting}[language=bash]
+$ python prime_finder.py 100
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+31
+37
+41
+43
+47
+53
+59
+61
+67
+71
+73
+79
+83
+89
+97
+\end{lstlisting}
+
+\subsubsection{Example 4: Display help information}
+
+\begin{lstlisting}[language=bash]
+$ python prime_finder.py --help
+usage: prime_finder.py [-h] [-v] limit
+
+Find and print all prime numbers up to a given positive integer.
+
+positional arguments:
+  limit          positive integer upper bound (inclusive)
+
+optional arguments:
+  -h, --help     show this help message and exit
+  -v, --verbose  display additional information
+
+Examples:
+  prime_finder.py 10        Find all primes up to 10
+  prime_finder.py 100       Find all primes up to 100
+  prime_finder.py 1000      Find all primes up to 1000
+\end{lstlisting}
+
+\subsection{Error Handling}
+
+The application validates input and provides clear error messages:
+
+\subsubsection{Invalid Input: Non-positive Integer}
+
+\begin{lstlisting}[language=bash]
+$ python prime_finder.py -5
+usage: prime_finder.py [-h] [-v] limit
+prime_finder.py: error: argument limit must be a positive integer (>= 1)
+\end{lstlisting}
+
+\subsubsection{Invalid Input: Non-integer Value}
+
+\begin{lstlisting}[language=bash]
+$ python prime_finder.py abc
+usage: prime_finder.py [-h] [-v] limit
+prime_finder.py: error: argument limit: invalid int value: 'abc'
+\end{lstlisting}
+
+\subsection{Performance Considerations}
+
+\begin{itemize}
+    \item For small values ($n < 1000$), the script executes nearly instantaneously.
+    \item For moderate values ($1000 \leq n \leq 1,000,000$), execution time is typically under one second.
+    \item For large values ($n > 1,000,000$), execution time and memory usage increase proportionally.
+    \item The algorithm is efficient for values up to tens of millions, beyond which memory constraints may become a consideration.
+\end{itemize}
